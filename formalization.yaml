@@ -6,11 +6,12 @@ project:
     For every dimension d >= 2 and every k >= 3 there is a k-component Gaussian
     mixture on R^d with at least binom(k+d-1, d) + ceil(binom(k+d-3, d)/3)
     nondegenerate modes, so the Sturmfels conjectured bound fails in every
-    dimension d >= 2. The proof combines a simultaneous planar prefix
-    construction of Gaussian terms whose every prefix has at least B_2(k) +
-    E_2(k) modes, a formalized dimension-lifting lemma in the style of Pang
-    built by induction on the dimension, and arithmetic estimates giving the
-    excess term E_d and the asymptotic ratio 4/3.
+    dimension d >= 2. The proof combines, for each finite cutoff K, a single
+    planar sequence of Gaussian terms whose every prefix of length k with
+    1 <= k <= K has at least B_2(k) + E_2(k) modes, a formalized
+    dimension-lifting lemma (Pang, Lemma 2.1) built by induction on the
+    dimension, and arithmetic estimates giving the excess term E_d and the
+    asymptotic ratio 4/3.
   authors: ["David Tarkenton"]
   license: Apache-2.0
   responsible_maintainers: ["David Tarkenton"]
@@ -20,13 +21,6 @@ classification:
   msc2020: ["62E10", "26B25"]
 
 sources:
-  - title: "Exceeding the Sturmfels conjectured bound for Gaussian mixture modes in all dimensions d >= 2"
-    type: original-proof
-    relationship: other
-    note: >-
-      These statements were developed in the Lean project and are described
-      in the accompanying manuscript, Theorem 1.1(a)-(g). Priority is
-      unestablished.
   - title: "Maximum number of modes of Gaussian mixtures"
     authors: ["Carlos Am\u00e9ndola", "Alexander Engstr\u00f6m", "Christian Haase"]
     id: "https://arxiv.org/abs/1702.05066v3"
@@ -41,12 +35,28 @@ sources:
     authors: ["Zhekai Pang"]
     id: "https://arxiv.org/abs/2612.22240"
     type: paper
-    location: "Theorem 1.1, Theorem 1.2, Lemma 2.1"
-    relationship: background
+    location: "Lemma 2.1 (dimension lifting)"
+    relationship: formalizes
     note: >-
-      Prior dimension-growth result. The dimension-lifting lemma and the
-      induction on dimension used here are formalized directly (module
-      Lemmas.Pang.Lifting); no axiom or paper result is assumed.
+      Pang's Lemma 2.1 is the dimension-lifting device formalized in module
+      Lemmas.Pang.Lifting and stated as Theorem 1.1(d)
+      (pang_dimension_lifting), with the indices shifted from 1..K to 0-based.
+      The proof is reproduced directly in Lean; no axiom or paper result is
+      assumed. Theorems 1.1 and 1.2 of the paper are cited for context.
+  - title: "Triple concurrence and the failure of the planar Gaussian mixture mode conjecture"
+    authors: ["David Tarkenton"]
+    type: preprint
+    location: "The m = 3 planar configuration and the triple-concurrence construction"
+    relationship: adapts
+    note: >-
+      Preprint, 2026. The nine-term prefix of the planar list used here
+      (I_0 = I_1 = I_2 = {-1, 0, 1}, at k = 9) is exactly the m = 3
+      configuration of the preprint, reusing its three ridge families, spacing
+      L = 27/5 and triple-concurrence mechanism. The present work adds the
+      alternating left/right extension rule, which extends that configuration
+      to a single ordering whose every prefix k <= K has balanced family
+      sizes, and composes it with Pang's Lemma 2.1 to reach every dimension
+      d >= 2. Not assumed as an axiom.
   - title: "At least seven modes in a heteroscedastic three-component bivariate Gaussian mixture"
     authors: ["Yutaro Kabata", "Hirotaka Matsumoto", "Akifumi Okuno"]
     id: "https://arxiv.org/abs/2608.01776v2"
@@ -83,11 +93,13 @@ related_formalizations: []
 
 status:
   scope: >-
-    Seven statements: two arithmetic inequalities for the excess E_d, a
-    simultaneous planar prefix construction, a formalized dimension-lifting
-    lemma, the universal lower bound B_d(k)+E_d(k), failure of the Sturmfels
-    conjectured bound with an explicit ceil(binom(k+d-3,d)/3) excess, and the
-    asymptotic ratio 4/3. Lower bounds only; the exact maximum is open.
+    Seven statements: two arithmetic inequalities for the excess E_d, for each
+    finite cutoff K a single planar sequence of Gaussian terms whose prefixes
+    of lengths 1 through K meet the bound B_2(k)+E_2(k), a formalized
+    dimension-lifting lemma (Pang's Lemma 2.1), the universal lower bound
+    B_d(k)+E_d(k), failure of the Sturmfels conjectured bound with an explicit
+    ceil(binom(k+d-3,d)/3) excess, and the asymptotic ratio 4/3. Lower bounds
+    only; the exact maximum is open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]

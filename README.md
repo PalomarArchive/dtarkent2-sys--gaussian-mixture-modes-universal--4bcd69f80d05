@@ -2,7 +2,7 @@
 
 **David Tarkenton** · December 2026
 
-**[Read the paper (PDF, 27 pages)](paper.pdf)** · [Lean statements](Challenge.lean) · [Proofs](src/Main.lean)
+**Manuscript:** David Tarkenton, *Exceeding the Sturmfels Conjectured Bound for Gaussian Mixture Modes in All Dimensions $d \ge 2$*, December 2026 (not included in this snapshot) · [Lean statements](Challenge.lean) · [Proofs](src/Main.lean)
 
 Lean 4.35.0 · Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` · [Code license (Apache-2.0)](LICENSE)
 
@@ -38,12 +38,15 @@ under [src/Lemmas/](src/Lemmas).
 These are existential lower bounds; the exact maximum is open, and no claim of
 priority is made. The conjecture is recorded by
 [Améndola, Engström and Haase](https://arxiv.org/abs/1702.05066v3);
-[Pang](https://arxiv.org/abs/2612.22240) previously proved dimension growth by
-a dimension-lifting argument, which is re-proved here directly in Lean rather
+Pang's [Lemma 2.1](https://arxiv.org/abs/2612.22240) is the dimension-lifting
+lemma formalized here as Theorem 1.1(d), re-proved directly in Lean rather
 than assumed as an axiom.
 [Kabata, Matsumoto and Okuno](https://arxiv.org/abs/2608.01776v2) gave an
-earlier explicit seven-mode planar example for three components. The proofs
-assume none of these papers.
+earlier explicit seven-mode planar example for three components. The nine-term
+prefix of the planar list is the $m=3$ configuration of David Tarkenton's
+preprint *Triple concurrence and the failure of the planar Gaussian mixture
+mode conjecture* (2026), adapted here by the alternating extension rule. The
+proofs assume none of these papers.
 
 ## Reproduce the checks
 
@@ -71,5 +74,5 @@ Agent and Proof Finder (an AI proof campaign with an adversarial AI manuscript
 referee). No independent human peer review is claimed. See
 [formalization.yaml](formalization.yaml) for attribution, sources and scope.
 
-The [Apache-2.0 license](LICENSE) covers the Lean project. It does not extend
-to the [manuscript](paper.pdf).
+The [Apache-2.0 license](LICENSE) covers the entire submitted snapshot. The
+manuscript is cited above but is not included in this snapshot.
