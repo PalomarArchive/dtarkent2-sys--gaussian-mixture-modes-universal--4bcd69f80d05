@@ -1,0 +1,143 @@
+version: "v0.4"
+
+project:
+  name: "Exceeding the Sturmfels Conjectured Bound for Gaussian Mixture Modes in All Dimensions d >= 2"
+  description: >-
+    For every dimension d >= 2 and every k >= 3 there is a k-component Gaussian
+    mixture on R^d with at least binom(k+d-1, d) + ceil(binom(k+d-3, d)/3)
+    nondegenerate modes, so the Sturmfels conjectured bound fails in every
+    dimension d >= 2. The proof combines a simultaneous planar prefix
+    construction of Gaussian terms whose every prefix has at least B_2(k) +
+    E_2(k) modes, a formalized dimension-lifting lemma in the style of Pang
+    built by induction on the dimension, and arithmetic estimates giving the
+    excess term E_d and the asymptotic ratio 4/3.
+  authors: ["David Tarkenton"]
+  license: Apache-2.0
+  responsible_maintainers: ["David Tarkenton"]
+
+classification:
+  arxiv: [math.ST, math.CA]
+  msc2020: ["62E10", "26B25"]
+
+sources:
+  - title: "Exceeding the Sturmfels conjectured bound for Gaussian mixture modes in all dimensions d >= 2"
+    type: original-proof
+    relationship: other
+    note: >-
+      These statements were developed in the Lean project and are described
+      in the accompanying manuscript, Theorem 1.1(a)-(g). Priority is
+      unestablished.
+  - title: "Maximum number of modes of Gaussian mixtures"
+    authors: ["Carlos Am\u00e9ndola", "Alexander Engstr\u00f6m", "Christian Haase"]
+    id: "https://arxiv.org/abs/1702.05066v3"
+    type: paper
+    location: "Conjecture 5"
+    relationship: background
+    note: >-
+      Records the Sturmfels conjecture m(d,k) = binom(k+d-1, d) attributed to
+      Sturmfels at AIM 2011. No result from this paper is assumed in the
+      proofs.
+  - title: "Sharp dimension growth of the maximal number of modes of Gaussian mixtures"
+    authors: ["Zhekai Pang"]
+    id: "https://arxiv.org/abs/2612.22240"
+    type: paper
+    location: "Theorem 1.1, Theorem 1.2, Lemma 2.1"
+    relationship: background
+    note: >-
+      Prior dimension-growth result. The dimension-lifting lemma and the
+      induction on dimension used here are formalized directly (module
+      Lemmas.Pang.Lifting); no axiom or paper result is assumed.
+  - title: "At least seven modes in a heteroscedastic three-component bivariate Gaussian mixture"
+    authors: ["Yutaro Kabata", "Hirotaka Matsumoto", "Akifumi Okuno"]
+    id: "https://arxiv.org/abs/2608.01776v2"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    note: >-
+      Earlier counterexample at k = 3; the planar bound here recovers the same
+      numerical value at d = 2, k = 3. Not assumed in the proofs.
+  - title: "Bounds on the number of modes of a Gaussian mixture density"
+    authors: ["H. D. Nguyen"]
+    id: "https://arxiv.org/abs/2605.15531"
+    type: paper
+    relationship: background
+    note: >-
+      Upper-comparison bounds discussed in the introduction; not part of the
+      formal statements.
+  - title: "A ridgeline correspondence criterion: the number of modes of a Gaussian mixture is finite"
+    authors: ["C. Am\u00e9ndola", "J. I. Rodriguez"]
+    id: "https://arxiv.org/abs/2608.28558"
+    type: paper
+    relationship: background
+    note: >-
+      Finiteness of critical points, cited in the introduction only.
+  - title: "Unconditional finiteness of the number of critical points of Gaussian mixture densities"
+    authors: ["A. Okuno"]
+    id: "https://arxiv.org/abs/2608.30334"
+    type: paper
+    relationship: background
+    note: >-
+      Finiteness of critical points, cited in the introduction only.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Seven statements: two arithmetic inequalities for the excess E_d, a
+    simultaneous planar prefix construction, a formalized dimension-lifting
+    lemma, the universal lower bound B_d(k)+E_d(k), failure of the Sturmfels
+    conjectured bound with an explicit ceil(binom(k+d-3,d)/3) excess, and the
+    asymptotic ratio 4/3. Lower bounds only; the exact maximum is open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The Lean targets count nondegenerate modes of Gaussian term sums through
+    the predicate HasAtLeastModes and the definitions of Defs.lean. The
+    comparisons with upper bounds, the numerical tables and historical remarks
+    are informal and outside the formal statements.
+
+review:
+  status: agent-reviewed
+  reviewers: ["FIN (AI agent)", "adversarial paper referee (Gemini, AI agent, via Proof Finder)"]
+  notes: >-
+    FIN audited the candidate construction, the Lean proof and the manuscript;
+    an adversarial referee audited the manuscript against Challenge.lean and
+    the Lean sources across four revision rounds and approved the final
+    version. This describes automated checks before registry review; no
+    independent human peer review is claimed.
+
+automation:
+  methods:
+    - method: agent
+      framework: "Codex"
+      tool_setup: >-
+        Prepared the candidate prefix-bound construction, constants and
+        arithmetic checks that seeded the campaign. The candidate was
+        independently audited and is not trusted as evidence.
+    - method: agent
+      models: ["deepseek-v4.1-flash:1214", "gemini-4-neon"]
+      framework: "Hermes Agent and Proof Finder"
+      tool_setup: >-
+        Audited the candidate, decomposed the objective into a lemma
+        dependency graph, formalized all seven statements in Lean 4 on top of
+        Mathlib (including a direct formalization of the dimension-lifting
+        lemma), ran the six-kernel comparator and drafted and revised the
+        accompanying manuscript. The complete model history was not
+        reconstructed.
+  notes: >-
+    David Tarkenton is the human author and responsible maintainer.
+    Substantial mathematical development, proof writing, drafting and
+    checking were automated. No separate human peer review is claimed.
+
+alignment:
+  statements:
+    - {source: "Theorem 1.1(a)", lean: GmmUniversal.excess_lower, module: Main, status: proved}
+    - {source: "Theorem 1.1(b)", lean: GmmUniversal.excess_upper, module: Main, status: proved}
+    - {source: "Theorem 1.1(c)", lean: GmmUniversal.planar_simultaneous_prefix_bound, module: Main, status: proved}
+    - {source: "Theorem 1.1(d)", lean: GmmUniversal.pang_dimension_lifting, module: Main, status: proved}
+    - {source: "Theorem 1.1(e)", lean: GmmUniversal.universal_lower_bound, module: Main, status: proved}
+    - {source: "Theorem 1.1(f)", lean: GmmUniversal.sturmfels_conjecture_fails, module: Main, status: proved}
+    - {source: "Theorem 1.1(g)", lean: GmmUniversal.lower_bound_asymptotic_ratio, module: Main, status: proved}

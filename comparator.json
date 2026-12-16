@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "GmmUniversal.excess_lower",
+    "GmmUniversal.excess_upper",
+    "GmmUniversal.planar_simultaneous_prefix_bound",
+    "GmmUniversal.pang_dimension_lifting",
+    "GmmUniversal.universal_lower_bound",
+    "GmmUniversal.sturmfels_conjecture_fails",
+    "GmmUniversal.lower_bound_asymptotic_ratio"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

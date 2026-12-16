@@ -1,0 +1,132 @@
+# Local verification · 16 December 2026
+
+Lean 4.35.0 on Linux built the statement and proof targets (module-system
+port) with the pinned Mathlib cache. `lake build` completed successfully
+(9,125 jobs). Warnings were style diagnostics and the seven intentional
+statement holes in `Challenge.lean`.
+
+## Axiom audit
+
+A file importing `Main` ran `#print axioms` on each of the seven theorems.
+
+```text
+'GmmUniversal.excess_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GmmUniversal.excess_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GmmUniversal.planar_simultaneous_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GmmUniversal.pang_dimension_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GmmUniversal.universal_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GmmUniversal.sturmfels_conjecture_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GmmUniversal.lower_bound_asymptotic_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Comparator replay
+
+The command `lake comparator --paranoid` exited successfully and all six
+kernels accepted the solution. NanoDa ran twice. These are local results and
+carry no registry verdict.
+
+```text
+nanoda kernel accepts the solution
+Lean paranoid kernel accepts the solution
+checked 37523 declarations
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche: accepted 37526 declarations (--verified)
+con-leche kernel accepts the solution
+con-ron: accepted 37526 declarations (--verified)
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+```
+
+## SHA-256 of the verified inputs
+
+All 79 Lean files (the statement file, the solution entry and the 77 proof
+modules), the Lake configuration, dependency manifest, toolchain and
+Comparator configuration.
+
+```text
+100b224e3ac06e06c1c5214935272c21c95af5f4a7d80f65e63c82fde0307f73  Challenge.lean
+b2e8900550c109888f8c0b2b0aa27a8f7224e72bd01f8cafad2d33f5d2d2026c  src/Lemmas/Analysis/ModePersist.lean
+a56a3fa69c2c0670003b553639b9f4371a04f33231c7e0359e43db66977a045b  src/Lemmas/Arithmetic.lean
+f5a3a642887a36682cc8e4871772a5bbbaf053097b566fbec9dabf2c464492a5  src/Lemmas/Asymptotic.lean
+b426189e1631759def84e09b6d282cb3420276e08bfc329c9cea52638ed8fc31  src/Lemmas/AsymptoticRoot.lean
+187e4afbfc6bcdfcdc8c97ca243ae365c052510b5d9c35674cd80fd62ff0fa57  src/Lemmas/Defs.lean
+5fef20ec85f93effa668ede6c5386c472d07e94df450a11bac05f234eb3aef95  src/Lemmas/Init.lean
+90e6464dbe24532845f3241d0d57eeba8f6dfc9efe65447a0c3066e637e2c612  src/Lemmas/Pang/Basic.lean
+408c3bcc6eb1361a7b38e19fd46c7d6a004eb2318348e0e471d000b5a43a2bcc  src/Lemmas/Pang/Bounds.lean
+376c86b1f84d2523dfddad636f2f0bdadb7218d28025fe58edf5c7f8c1458d4d  src/Lemmas/Pang/Delta.lean
+de8b8e4ac6865a31e06f788a0a5316098049fc8f14bdf3ff31b4b4b7cc318630  src/Lemmas/Pang/DimensionLifting.lean
+205ba7857d498d1cf84449da5c14c784861a67a61a4046efb5c3573b369d975a  src/Lemmas/Pang/Estimates.lean
+46924af8758bbdb45632dafd80b3a1e0b06ac309b50131802192349679368963  src/Lemmas/Pang/Factors.lean
+0b2f163900ed85f87c4a623e716822f5485526adb71b40f4acda556c33f12557  src/Lemmas/Pang/Grad.lean
+e1b91e310feb0d96e5f2865f76cb48b38a0cc86d8ec13e4e33b7b642b5a37bb3  src/Lemmas/Pang/Grad2.lean
+3a6c00d6bcb4e5619dcd7c3a99e59d4ad35b5b4de8158830b303f04806857f0b  src/Lemmas/Pang/HessBound.lean
+62178189c39388b7a5a280a40d5d07f2ca94217bd8448fd1bd463585439bb744  src/Lemmas/Pang/HessEvent.lean
+8f96be1c28e2766ec57cf77f17c3262a8ea504ad4e56052268665e11178c7b5d  src/Lemmas/Pang/Hessian.lean
+2aa6b6da4d834febbd381bef330676dbb6d52e6b7ae7aa920c31afa8b4f43f09  src/Lemmas/Pang/LiftAnalytic.lean
+ab53b1bbfe1409ae2408f3eb1513763f1890affd48062638a68b2233c11fdb90  src/Lemmas/Pang/LiftTransfer.lean
+ccd3868b5c71461fd91a76f0a2cf129de73773ed2b7ff54f66d461c2e6ffcae0  src/Lemmas/Pang/Lifting.lean
+b024f311ee33828069015d5150b65c8d4f7529bd75169571b5af8d7f378bc6df  src/Lemmas/Pang/LineProd.lean
+6f9d4b47b3c27bd68012733fb1a2b77fd03b84cdefd4bb81a5032db92857847d  src/Lemmas/Pang/Mode.lean
+317cb3258269f316ffa6c5bb7c37fb838444fdca8201237b702b07ebd8d9c064  src/Lemmas/Pang/ModeNbh.lean
+a73c07d55394ded45ff9b10b847a9d0d11f82e92aff373f41ced8002a1661ee9  src/Lemmas/Pang/Model.lean
+4b75ba7d7793b07330366a59fb3ba5f8a9bc442f432fddfa0659bcf7b843dcd9  src/Lemmas/Pang/Persist.lean
+ba200b77fac92a7eb8da01bf60906dac8883e63297c510f7f96b35521c308258  src/Lemmas/Pang/Perturb.lean
+9495c297266754524bf085fe8e40ae5521576462f4281d059c95d1422d903792  src/Lemmas/Pang/TermBounds.lean
+f2991342f58788d313069f14d9dce3eab7df94d4708b384172b1f95620994c80  src/Lemmas/Pang/TermL2.lean
+2ae784cfbd0a60539b8b47f6c55fa05d907737cbe26c1a2755d24411fc850a42  src/Lemmas/Pang/Transfer.lean
+6034b266c4f2a7bbd0303ccb4a67ed2c3f8a9bdd23333ae8da685eedc0a6733c  src/Lemmas/Planar/Core.lean
+8615c3a101a06e467d98555cd81deb8fdc0891d71e04f0113745254ad5286fa6  src/Lemmas/Planar/CoreCount.lean
+7c2b9faa0c9c55f2001100bf9b447ab8e956776928604b7159ba1d5dfe946559  src/Lemmas/Planar/CoreInject.lean
+6500655d0079f720ba0c805844365acdcde5ed9dbb97ebd95168d4efb80d1e45  src/Lemmas/Planar/CoreModes.lean
+33f5eb9697b6de582bdc8c824a9ca73a32ba93d72d7879ad1411582a782608d4  src/Lemmas/Planar/CorePerturb.lean
+6f0891c9253c39cf55a4019cfe8dc80ec43130acd2a5b686764e13a3280c79b6  src/Lemmas/Planar/CrossAux.lean
+6b631e3c2bf2a4a41f3d4aa34ee49f8939ce7092ce4928a81458cd048cd78064  src/Lemmas/Planar/CrossAux2.lean
+9f57256aaffa784bf3fd0e5280ed05f23156ed14c85211482db7fd5b79c7c047  src/Lemmas/Planar/CrossAux3.lean
+61070a3c8e02de81198801574e67f5dc00ed4d4da7f7b5790fbefd8a5c8caa01  src/Lemmas/Planar/CrossAux4.lean
+2b62e6360e96985628caed9593116ab47827b1781c60e602e9fa25e68db806f7  src/Lemmas/Planar/CrossAux5.lean
+08119f9979756f55806214684ef9968a3f7c992d7651954322d9fe6b7062eb07  src/Lemmas/Planar/CrossAux6.lean
+2611c8b01457bf79996e4909f4ebedadb9dc76a57f61cfe6b50570005816adc6  src/Lemmas/Planar/CrossAux7.lean
+1f882ff44d30ed66e0dc63fc3192cc942d176846bfad0aa3d52ba0efa426dec8  src/Lemmas/Planar/CrossGeom.lean
+0cb4486f3d2d8a34bec197564da44b9fb2dbc6ae8eea562704e3061b4415c692  src/Lemmas/Planar/CrossMode.lean
+21ff5167a490da659e1bb80eade8e3e51aa7c7b0950567fe065b7b6dcd37412d  src/Lemmas/Planar/Crossing.lean
+ddc3f9b6474a068c9b492c1a5b2baedaa9cd7ac6fa6dadafe58eab4b26edef86  src/Lemmas/Planar/Defs.lean
+1b0f02aed984d9b22c1168d37a42b96d790786971fcd5be069c68007764cceb8  src/Lemmas/Planar/Enum.lean
+4177cd9b1f91139840eaacaa011875174c702d9b22ba8fb2a196fac3466c5479  src/Lemmas/Planar/FanConv.lean
+b45603519f46c402c4a146dd002cc61e2b29070fa531a9bb7acb68071d2d4c9e  src/Lemmas/Planar/FanMode.lean
+fa8e85add1608395ec38b77b44fafd70ef305e9dff567f8befe73af017a7ad89  src/Lemmas/Planar/GaussLimit.lean
+2b2834755b754cb04b2d3df9f476bae53632da9166ba6a85ed16d9bd9cdc4167  src/Lemmas/Planar/GaussTerms.lean
+f35ee879375994bb274b28dba85ebda8cb243749e4a828c17598a821f6950e9d  src/Lemmas/Planar/GaussianTransferAlt.lean
+b04b2ed2700a3954703ea4b8bbc6f702296748d22d59e7036227ddf2155affe9  src/Lemmas/Planar/List.lean
+f0fb47d9af3b8ecbf6021af31d3536ab3e6107549568b8adf88d71287b2d5a67  src/Lemmas/Planar/RidgeDefs.lean
+60766ba5a5858662ae297e82c5b3164f075d844856d9a0a17cd0d35d6634777a  src/Lemmas/Planar/RidgeDeriv.lean
+50f3eba74f798444a95c5824ca991413ff82ec132a9cafb0fd1c32b7cc4e2d4d  src/Lemmas/Planar/ScratchTmp.lean
+ec9a22245f255de7ec8399061c849aa334ab4dc74ee352226bce68240916a0c9  src/Lemmas/Planar/Tail.lean
+b7a4559b18ef75fe7a41af953531596606ce78307bffb1afcae3c3271e72644c  src/Lemmas/Planar/TailSums.lean
+877d38642a8e5b7f77ac787759b15abe01e6d5d43f2acf597c722dfb8a32efac  src/Lemmas/Planar/TgAltBad.lean
+a17d94a70616f8550397d0b249f67c1c05e41d6c2eb70780d029b5b8d8d5af64  src/Lemmas/Planar/TgAltCombine.lean
+c30827a6ae4b473b07b3dfae2aecb5bcb23dc3e5f65ab2d03c7fcf4013018b8e  src/Lemmas/Planar/TgAltCombine2.lean
+94efe7a255a7eb17a9ece86b6362b9f67d363937acf2899922588024c6494d49  src/Lemmas/Planar/TgAltGeom.lean
+d823b6a9836080fbd5e4fe9a4ee848d755cb787f10313942bdfd6342fb373c62  src/Lemmas/Planar/TgAltGood.lean
+11175fc043a6015b6d396df081e862ca1e5f864e00d9fd9cc5c985c00659fa5b  src/Lemmas/Planar/TgAltMax.lean
+10d105e1d6bc21e3b80a2195d5ee1441f4a23007e1a76629a9f4a44262242858  src/Lemmas/Planar/TgAltMode.lean
+e90af25a71ff4538fc7837e33cdfca650eec5a26afe6db069fa67556c6d85313  src/Lemmas/Planar/TgAltNew.lean
+da4868f2e528b0b4cb42bb8b09ba22ac818100e3d587256edaa20ab50e8416e3  src/Lemmas/Planar/TgAltPersist.lean
+c674741b716353f48d03c4a8fac6a84e518d65582ea24866e3beb12d3323f51c  src/Lemmas/Planar/TgAltSlab.lean
+d053c16a55f15374b1ef1ad7434d830bc028bd1648839b7c3a926ff83f05cf3c  src/Lemmas/Planar/TgAltUtil.lean
+691d0698c1b4b900a5016cce7fd906dbfb5f20b9939ff524d882892155ebb374  src/Lemmas/Planar/TgComp.lean
+8e757a02bb9eb0517104330a7110b395dbe927c7dde737807f63432494d93652  src/Lemmas/Planar/TgDelta.lean
+1ffb1b98c65aaa5d65421ae7bb80af474b950748190d341d8d83342f200d188c  src/Lemmas/Planar/ToGaussian.lean
+06df8e5081e0167d01e5581bff99e0cec7dfd08f56d36d36e9d2df309e184e64  src/Lemmas/Planar/TriMode.lean
+195f48ab21430c29fad5e07b92a306e237aa3651923ef6421021b9540126840a  src/Lemmas/Universal/Induction.lean
+280c94fb6bb3b45ced53612194599632c8f13053ad6d0d03e70faf3cdc298087  src/Lemmas/Universal/Sturmfels.lean
+8c28aa2dfb46ebc87ba7b8deb50d1f5d54c028a4b6f6bdee9e1f60b619a58218  src/Lemmas/Universal/ToMixture.lean
+6069e791032ca9f8cc7693693cc1c6201c9f2fc3f0415c90ea9d8ffc749402a1  src/Main.lean
+967e6585efa53c1f7fa15d37da22e1128824294ede5bae25a49efedc9e6cce92  src/Scratch.lean
+f27733c7013a987c610f2c76045f22e2785001fd3cce7b646839bd9d942827d4  src/Statements.lean
+1ea9ac18ca443598e8d178941dbc551235b3eb68bfce1b02ccc7ccb5b809cd11  lakefile.toml
+aa2cbc9b3e5647a4d5fc1b4df170c12cd37c86d87c215255acc2c869977c40a8  lake-manifest.json
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+fdbbe1faf8f76b777b1d880bcf2b067ca29dc1d314d3808b6eb18ddf008e4035  comparator.json
+```
